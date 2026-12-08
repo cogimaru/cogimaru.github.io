@@ -1,49 +1,24 @@
 <!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="referrer" content="no-referrer">
-  <title>招待ページ</title>
-  <link rel="stylesheet" href="../style.css">
-</head>
-<body>
-  <main>
-    <h1>招待ページ</h1>
-    <p aria-live="polite">届いた招待リンクをそのまま開いてください。</p>
-    <noscript>表示にはJavaScriptが必要です。</noscript>
-  </main>
-  <script>
-    function decode(value) {
-      const bytes = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
-      return Uint8Array.from(bytes, char => char.charCodeAt(0));
-    }
-
-    async function showInvitation() {
-      const fragment = location.hash.slice(1);
-      const heading = document.querySelector("h1");
-      const body = document.querySelector("p");
-      heading.textContent = "招待ページ";
-      body.textContent = "届いた招待リンクをそのまま開いてください。";
-      if (!fragment) return;
-      try {
-        const key = await crypto.subtle.importKey("raw", decode(fragment), "AES-GCM", false, ["decrypt"]);
-        const plain = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: decode("yTVzq0wUqBOLuAHX") }, key, decode("9pVvRS7M_M1sLI4MM9Dx2g-wrSuBs_Mvc9GPwCh7jMP9ohbXL5OfCKrlsK-PkvvgjysSIVbqcaXuqseHDROgPzUMp8jjuGA")
-        );
-        if (location.hash.slice(1) !== fragment) return;
-        const [title, ...lines] = new TextDecoder().decode(plain).split("\n");
-        heading.textContent = title;
-        body.textContent = lines.join("\n");
-        body.style.whiteSpace = "pre-line";
-      } catch {
-        if (location.hash.slice(1) === fragment) body.textContent = "招待リンクをもう一度確認してください。";
-      }
-    }
-
-    addEventListener("hashchange", showInvitation);
-    showInvitation();
-  </script>
-</body>
-</html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>招待ページ</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#20382f;font:16px/1.85 system-ui,sans-serif}main{max-width:1040px;margin:auto;background:#fffefa}header{position:relative;color:white;background:#253b31}header img{display:block;width:100%;height:clamp(340px,54vw,510px);object-fit:cover}header div{position:absolute;inset:0;padding:clamp(24px,6vw,72px);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#10271ee8,transparent 85%)}header p,header small{margin:0}h1,h2{font-family:'Yu Mincho',serif;line-height:1.2}h1{font-size:clamp(32px,5vw,60px);margin:12px 0}h1 em{font-style:normal;letter-spacing:.06em;font-size:1.2em}nav{display:flex;justify-content:center;gap:8%;padding:14px;border-bottom:1px solid #d5ddd3}a{color:#285e49;text-underline-offset:4px}nav a{text-decoration:none;font-weight:600}section,.locked{padding:clamp(24px,5vw,60px);border-bottom:1px solid #deded1}h2{font-size:clamp(27px,4vw,40px);margin:0 0 20px}p{max-width:54em}.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);gap:14px;overflow:auto;scroll-snap-type:x mandatory}figure{margin:0;scroll-snap-align:start}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}figcaption b{display:block}figcaption{font-size:.92rem}.source{font-size:.8rem;color:#52655a}dl{display:grid;grid-template-columns:minmax(6em,18%) 1fr;margin-bottom:0}dt,dd{margin:0;padding:12px 0;border-top:1px solid #d8dfd5}dt{font-weight:bold}iframe{width:100%;height:300px;border:0;background:#e7eae2}.price{padding:24px;background:#e6eee4;border-radius:10px}.price p{margin:0}.price strong{font:clamp(40px,7vw,68px) Georgia,serif}.price span{font-size:.88rem}@media(max-width:650px){.gallery{grid-auto-columns:83%}dd,dt{font-size:.94rem}section{padding-inline:20px}}</style></head><body><main><noscript>表示にはJavaScriptが必要です。</noscript></main><script>const main = document.querySelector('main');
+function bytes(value) {
+  return Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+}
+async function show() {
+  const hash = location.hash.slice(1);
+  main.innerHTML = '<div class="locked"><h1>招待ページ</h1><p>届いた招待リンクをそのまま開いてください。</p></div>';
+  if (!hash) return;
+  try {
+    const key = await crypto.subtle.importKey('raw', bytes(hash), 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('zS1j_v8SLP_JOWtH')}, key, bytes('dlVlB3Ih6Ka40oLPwsR1-7sp4-RVEIHEF1XTFPAhVOPPV-eZXRCpWRE23GCH3kQNrMd45IoOT_d8YAVmM4f-1HjGWXODLKPHJegOkxnW1Dg8kwsp6ctCrHt09-PQkCuWDpcKhjNhfyoeOgogCdNjTU7SMSjqIiUUcCTV04VuN3P0rnyh3ByFTBg8CFR0QNyAs4hmLeZP_DHrIo-PeThxzn4mGENuuxa7L8dYVjj-6IUndChfFcPHTQJtDUWDsUgmRyylo0jq58CnL3kEh7IN_ozxcFL_yH9ENjFjDaX7tstOziEbxLQTZLU5dAq9VOa9IpsiN8yrva1soePOInY7zleFY2jPL24qiMOvnK4XbB7OrWPXrPH5a8xnjEKt-bU7gPenVO_bWZ891RcMpJJjLVk8hgowhUVFOa0u9WlGHyLymLYfDgmXH2B_pwXYvmj388xYdgp7iwDyF67WAGKbi9mXni5uoPjWDbx14yn_uVpSw-vHYrfdvBST7L_uLwBoxSg5P9gctTkfRToV_Mb6MPK8TIVeyBlsoEPyzYX2zeZ-klUWMQbIcYzxRsvw-2ZHSDzUWhd7a2IiHLBh-CeHDARux5g9Gyo6pNz6LCdyJGYd35qA4kL7aV2isfwOjAhGJw2yRuCnewwB14MPTkd-Z9ByGQ8jiRDBySXyp5VN999dmbMjQ6iQI9IxCWxw8ZCu17uCyWX4N5D25W8NQecyLft5NFRyrEFrT_4LHdTAgxinYs5XOuSdKs_5f9qqn_FHOm079MvtjZiujQORtpGmfoS58D50qxUOQVuTSxM6vI9yWo0JV_ZqeBlQyeROIBHS1eb4qT2j4jh3RRgKpEOXkH43fd6I6J02IeGZP2dyh_J5Ytg1TPyRJELb9JLYvilwzx2nZK480S42Uaug20h7TFb9qs8UZ-7p6MzpanWM1s9ISHCbYeRMeEWA-aKqEQoUA4FeMjwxYAJa1PXq7cmgqeJdvMKQZmPyV-5ERsrKJ60AaKQ1VtiI9Z19MkMtzm5BHz3PWqhw3HmZUo_44syd2TVhS-tKSJvmjaK1ZHHNVPGPF7mSWm_60dK3_TAODopgNwDEuUgSm1keLh3f0VUQK1JGA6WMXXqPD0Lls-w0mwE83ydNRBZUpSxrU-vsAruRv-lIzkNTts9xbIT1B4AblEpS5sByDDioZftP5IqkmZmcogpVjwk_rXJMvlSOb5cuLJ-4BpwAEGT3futB_0EL5q-O3C4jKLD66VCysNYj6tnWFGiFogAooAGpVoeAYnUa0GaRmO3JqBFv-H2VYva9MlXtwL5u39aeQ2eEIpI-KCPzYzQeFGXYNlL6nomDeyXghuiWsVp-KgRmRpJ9eio5u1G8DO-k3L4zrxQgc1eRhUESenO8O0HAL4sWj44y-bl9RtgCzXNcMmuTrb58bS0ZOqugMc2BMyHrdpYwQQt95GTCwHli0PIpvedkAF5l8PgJ40kX6sjgKmdJdYwe_iZSyP4wzobCf6-oSWy1dGdl0ivJv17JHFBc8NzXzW9Yt6BmnRD4AFOFPLXdRujItzbGMVwK5XASt_XBoeZ1wJOAAXEOAHdPI6LYt7iVTwsKI39PFcncM0s2LQB1RVJsAukuSlwHqUWPfYSgqad-PJH2ZFTaibW2JYua6YCLqYV9c0KAzvANVZLZWTff6AXb1ex9wCyuVq_sbvpSRT5t98Ijm8y6xs6qanxbSMdM1nNNdox16SMHs0jJ8akWFxUGknoH_8Oth2HsiH_XJCAhFD4gDwo52k1Hluv8JtTh56IidEWgSz2I7TflXx-ZPl7FHhjLHX40vzX8MDy5WSTL0o0o_T07Pmj6ZI3N55guEwFM2L5zG6w_B_2Pyns4qE-aGAMkFFb1R4kj4qc723iJiRAd8s0t3qYIfOzB35gxjOhVXu-M9IwQSIlSSCSBxbPDmuWN9cudA0B7u6l07tMPD8icyGEduh6NEO4nBxYLKLlP7spwIG7JvCWKm57wjCyq9c6tN775K8QTvfyJVo2FZ2qjglJQgdXjQ2hwqdZYdc6-AKUSqhMOZ1NCqrny0ifk-j71x2CmewoSOFB1NgP-PpqL-u97iuEyQuQY9KwcG-6mAt1crN4gTwKZ-3LyZIIUSFmgLMrDIQfkkdHxbk9Cmj9eLryIveAqB_cmyQZnFTg4RGQF_i1jaq0VYtfqbcKW5zNMygNvCGoK2skjSvDXa5vFaKhNedjLp9mgm56yCu8o_1ztuUbPbv_lJErSbpw4ThqRa8Bxko4Qi5H9huQfcYs1T1JdqKMJ1vYHKlZSYVGoFdh4RZDTfSo66sXt9wCpS8hN6yyI38NQwVtlgXCPQrXoLyE-c-m62biJzUWFrexUHo7WDZWx3fpcuNcksxx3KKf7X5UWmTaAGyINd_v_zrOcRc9I9012edt8lzzzuZirkxyInbt68AYjhVBc_vE41HPM7ebJLIHcKLnFi8g3Y-xI9xQExFD7UvrPV-c9WuncwW26WtBpyN4PU5EfJQQGdGfdNgDHVQ9zCeyUWotknuc4kBFZN74xUDgwMHjXq3AUqiQfhsg3liXOZ1wLt0IZsOlLmV2yWZD17dSTzVsE3jUq6AvlOqIWdovlPrjRo2JgCzNDKNDFGGwrIPG3Wrd_U5fK99cpsLgER6A0eGCpHXRfeyX87kGMQbfb8xDnV2bZdX_dvDKeziwNvm57qDk0OemoHWyBhqCTd_TClsGnFtU8bgGTdRFjF-fSqIQRQZZHgpXFrxRa9UeLPViNsI5oVC1XWRShujGtq9Y3K4op6tDFUii6DR7Hck7yIvVs3S0XRuh7_5k1Hb-jfGFquHyDdEi8z1Sxo1BC3P7pD2K7Ux2L9QfBZv1sYW-S5W-FKaCk6WgrAvitAfGb42H0nKrKzqeb7kcxhEl9oGTYG2F4j_QBRHfV2Fq1jgNjcPUGabl_X0duvi-Kp6anV307ZV1dTIyH35wZWMetC0j26uTJEQLtyhxCN8c0Ea_bhRNxWMN60Dr46lm7ZuG83LoyMjTmOONpGlB5_2YfPA4CW3MbltY-0uBf9fjqeKjPQ68vzQ-1ZMbZ-ecr8fFq3FPJAlRqFTuRe_GjCeShMRVGeqzu8LfBhfdvmz4KQWeAjwv7tro1BnVpgl_dhZJea4P3B2YgHA9WZFMJSrWPWCuMtc1z0F4mhASsU6xN5M_9tEtf9_qbirEd4fdv2HY-3cFFmRCw3p1JY5TYtqzA7I-wcYzJHqS66o4X3Zo5VGA3Sn78DitYhxEinn9D4dNWOGPbikrkKTp3droMywU7PFzsJyzdAMVhUuhkDRNfXtlKTCZaW-3LdboRM81wfHuwl3RVw7fkxGkcQLhEvqDSE6mwrfdEdu7QSqEgbv8QXiZvo4ddHo0aCVyLkFEj4PUnSg07098Tx6TS16D-B7pmX_yvT7Lbx5fSGHFNhzgrITkRirGjK0gTZubRt0hS-mAAeo0RQ-_gIFCdtyi_75ulHcpXnu915dxhOb2_kYcsvZ9jlQFWqW44HKX0WWAeAdcaPZwLOJvPLvZIVRsWpwHRJ1IO7FRIjcAGaPPr1d9WxXn_FM-Y7rujQ3XUhXqjggG8gniu9Lj5Cjli0vgOrxaWz6xL6zPoSzWH_asUcxEwZ8RgUgYOCxV33SdTvjiCMRaZDWPQMr3KFhx5O4d8EfBjWVQDHObXDNnfOTtlNAKN01m35v08P_KPrhs7OCiXOO3yhGrx7HjXQFMVmCK_YCvRUpwkjLUCEWM3P4UlGQhxLUnF8kdNYtJ1AsRKsGQ7PdgMXSzjMgu9-Uz2XOw1DzxEmW1KzeeYZZQIhS8D6fnShXsLW_PvFVKPlozD2BdumJHl2Y9tS5ijWnz7PQoJ-C_iwd-NEvZHYziv5TFquP-TXann5ZVzmoML8nWVzzhzppbB6X6YJrPHknHqfHEFqpqIYRwnmFsBkXAjTqj24by7mdQOQCtRAU192B-P0AfJsHmHxQ8jdLTGk93h2nsBAFKc0gnb0xOcWhIyUA3XIDf69tIFCFvH2kwo36eEvFyXllHuZGpzQjs-r6CMdkIRk7Mv9ElBjfmg5oLo8hNMduOLROL7WlAfyoD9k92KdnvGjk7DAaV3fqnffbGHN95MicXxo4j_6OtlyH4DEDuitOIMvgrHxKnwa6UbTXm0Db6zMS2VGTe-NF8ayulqK_AOkYPbXhma5s8r66qWbK_flYGllbEhDXhzGla81J19KcZpxYeRx1CkEvY8pcFYK8RFI70QU_J0tm-Ll3bpDs2PN23ap-FeWwhFWUEGpnokuAAROyzK36RUut57aTumc6zSQmhUmwO80lwaqMVs6L7Nw5rhR730LZch3MQHiMyX2oAr5UMFjRjzkmbaZ8xW27Wl8olWpOkOB0jZISOs0GLBz5Qpt9m6qgoV_QHUeVKDFDvFEJuLCQ8a8i15f9oW0pmhEHF-COYYk5CdrQ3Hth19-wNY3XbdG1msCS5XZEnj77_aZmq5FryTWQSzvqwoPI_YZCXcjUEECpJINdIQv3uCYmUm5Q8MRweJYBHnmAfT0SFpXnKSvJ-EKr3970ETTBWlX_9HcctH84H8XEtRPWwevzooGyaYu7gbU019pgqpxq3I6IfRbbFj-TLn9DLtTjlZBOUqA4d7wwLfE9qlaRLDPjPXTSVdpKauZKZVMkszhFZdTyooewwZCSbdIrxVRUsF-yko454nkOZ4gDtGVYHw8zBG6zJ8j7pLeIUJpajDaKJ6dZFgiwzABFapqaYhqIA7m3rajJ7dwKXscQZWWcYEC2PhutjtFwCNfJxSY431TGERlEBoZ3-qVp1QslqWHJxPsZVw__mm0UHotidTxy06EUjP9knYK1JHEiTsNIlzELBRPP8W9fakU2SyGGKKKSHBO4lonStRfQEII-TkZnwdd5ZzD2Nl9g6KcfySskv5ZwFOAgB52k7075DFe3G8dadv3bE8gRFfFYpaWk06HFBxnYmd9wJ3p9KOSXJrAvaXRZ4blPxe0t5Y1yYN6WsxAmVXOdTKf6ong-iJ_XxvVr0s44rWtqs7HDiLOJgsmB_7Ez1eCn0JaN5WwnJ0AZuWdgn6tnHtR4t6glfzAi4iMKPRxV_bbSB6vcvjs7Vc_YLRqXe57ew0DDdn8nYMeoeZq26EZSB3CojvnYBu1pzlWcrbrMontyEcaEtkOd9B6fBbKBnkdnmmqC_5euVB-Jqb7p3uxrutGBPU6JLf0ucNB0nG1RBTvqQwmYigum_TkHJFlwQbwHilUKjuxpL7kcONCIU_XFveBbtijkL22GXNC_paZnt0RrI1LAuMSKWGyTqJYaoiMiugG2qYlN0U5P6K91vijVcC-CoafS-u9izy76v0wMxqHOZqwTZT6bKI-oQN8zOA9uo7QOhScmTwAwD3Oca3lmZK8pp1IuhaS24UucLoEh2gpd2-hVMnKNlipWxOdTWDWMxTmB-wDOAS-A'));
+    if (hash !== location.hash.slice(1)) return;
+    main.innerHTML = new TextDecoder().decode(plain);
+    main.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      document.getElementById(link.dataset.jump).scrollIntoView();
+    }));
+  } catch {
+    if (hash === location.hash.slice(1)) main.querySelector('p').textContent = '招待リンクをもう一度確認してください。';
+  }
+}
+addEventListener('hashchange', show);
+show();</script></body></html>
