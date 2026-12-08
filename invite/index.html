@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>招待ページ</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <h1>招待ページ</h1>
+    <p aria-live="polite">届いた招待リンクをそのまま開いてください。</p>
+    <noscript>表示にはJavaScriptが必要です。</noscript>
+  </main>
+  <script>
+    function decode(value) {
+      const bytes = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
+      return Uint8Array.from(bytes, char => char.charCodeAt(0));
+    }
+
+    async function showInvitation() {
+      const fragment = location.hash.slice(1);
+      const heading = document.querySelector("h1");
+      const body = document.querySelector("p");
+      heading.textContent = "招待ページ";
+      body.textContent = "届いた招待リンクをそのまま開いてください。";
+      if (!fragment) return;
+      try {
+        const key = await crypto.subtle.importKey("raw", decode(fragment), "AES-GCM", false, ["decrypt"]);
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: decode("yTVzq0wUqBOLuAHX") }, key, decode("9pVvRS7M_M1sLI4MM9Dx2g-wrSuBs_Mvc9GPwCh7jMP9ohbXL5OfCKrlsK-PkvvgjysSIVbqcaXuqseHDROgPzUMp8jjuGA")
+        );
+        if (location.hash.slice(1) !== fragment) return;
+        const [title, ...lines] = new TextDecoder().decode(plain).split("\n");
+        heading.textContent = title;
+        body.textContent = lines.join("\n");
+        body.style.whiteSpace = "pre-line";
+      } catch {
+        if (location.hash.slice(1) === fragment) body.textContent = "招待リンクをもう一度確認してください。";
+      }
+    }
+
+    addEventListener("hashchange", showInvitation);
+    showInvitation();
+  </script>
+</body>
+</html>
